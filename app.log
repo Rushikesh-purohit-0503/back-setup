@@ -1,0 +1,16 @@
+[error]  26:01:20 00:06:23 - POST /api/auth/signup 500 66 8.706 ms 
+[error]  26:01:20 00:08:01 - POST /api/auth/signup 500 66 8.960 ms 
+[error]  26:01:20 00:09:08 - POST /api/auth/signup 500 63 23.767 ms 
+[error]  26:01:20 00:13:49 - POST /api/auth/signup 500 63 7.350 ms 
+[error]  26:01:20 00:19:42 - POST /api/auth/signup 500 116 261.109 ms 
+[error]  26:01:20 00:23:54 - POST /api/auth/signup 500 1091 17.755 ms 
+[info]  26:01:20 00:27:21 - POST /api/auth/signup 201 440 315.158 ms 
+[error]  26:01:20 00:28:56 - POST /api/auth/login 500 55 8.025 ms 
+[error]  26:01:20 00:33:24 - POST /api/auth/login 500 55 8.267 ms 
+[error]  26:01:20 00:33:25 - POST /api/auth/login 500 55 2.602 ms 
+[error]  26:01:20 00:33:25 - POST /api/auth/login 500 55 2.653 ms 
+[error]  26:01:20 00:33:26 - POST /api/auth/login 500 55 2.938 ms 
+[error]  26:01:20 00:35:16 - POST /api/auth/login 500 55 36.089 ms 
+[error]  26:01:20 00:38:47 - POST /api/auth/login 500 55 38.024 ms 
+[error]  26:01:20 00:39:14 - POST /api/auth/login 500 55 37.544 ms 
+[info]  26:01:20 00:41:40 - POST /api/auth/login 200 494 308.177 ms 

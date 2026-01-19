@@ -1,0 +1,53 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model User {
+  id               Int            @id @default(autoincrement())
+  email            String?        @unique
+  phone            String?        @unique
+  passwordHash     String?        @map("password_hash")
+  name             String
+  role             Role
+  googleId         String?        @unique @map("google_id")
+  facebookId       String?        @unique @map("facebook_id")
+  avatarUrl        String?        @map("avatar_url")
+  latitude         Decimal?       @db.Decimal(10, 8)
+  longitude        Decimal?       @db.Decimal(11, 8)
+  address          String?
+  isOnline         Boolean        @default(false) @map("is_online")
+  businessName     String?        @map("business_name")
+  businessCategory String?        @map("business_category")
+  isVerified       Boolean        @default(false) @map("is_verified")
+  isActive         Boolean        @default(true) @map("is_active")
+  emailVerified    Boolean        @default(false) @map("email_verified")
+  phoneVerified    Boolean        @default(false) @map("phone_verified")
+  createdAt        DateTime       @default(now()) @map("created_at")
+  updatedAt        DateTime       @updatedAt @map("updated_at")
+  lastLogin        DateTime?      @map("last_login")
+  refreshTokens    RefreshToken[]
+
+  @@map("users")
+}
+
+model RefreshToken {
+  id        Int      @id @default(autoincrement())
+  userId    Int      @map("user_id")
+  token     String
+  expiresAt DateTime @map("expires_at")
+  createdAt DateTime @default(now()) @map("created_at")
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([token])
+  @@map("refresh_tokens")
+}
+
+enum Role {
+  vendor
+  user
+}
